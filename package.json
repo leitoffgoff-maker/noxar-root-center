@@ -1,0 +1,13 @@
+{
+  "name": "noxar-root-center",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --check genesis.mjs && node --test engine.test.mjs",
+    "preview": "node preview.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
