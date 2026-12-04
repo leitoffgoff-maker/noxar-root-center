@@ -8,3 +8,10 @@ Buscador marca/modelo, objetivo root temporal, biblioteca, requisitos condiciona
 Revisar individualmente licencias, evidencias exactas, versiones y fuentes; añadir capturas reales de procedimientos autorizados; verificar navegador móvil y escritorio; revisión independiente por Antigravity/Codex; aprobación de integración. No incluir identificadores personales ni material no autorizado.
 ## Pruebas
 Ejecutar node --test engine.test.mjs. Los registros ficticios se usan exclusivamente en las pruebas.
+
+### Resultados observados en Windows / Chrome (04-12-2026)
+- Node: 10 pruebas, 10 aprobadas, 0 fallos; comprobación sintáctica de genesis.mjs correcta.
+- Chrome aislado: modelo físico sin falso positivo, opción AOSP virtual, filtro de biblioteca, ocultación de campos adicionales y ancho móvil simulado de 390 px comprobados.
+- No se han probado métodos de root en dispositivos reales; no se han tomado capturas de tutoriales ni realizado descargas nuevas.
+### Relevo para Antigravity y Codex
+Antigravity: revisar experiencia móvil, accesibilidad, contraste y navegación de esta rama. Codex: auditar el motor, registros de evidencia, pruebas y fuentes originales de procedimientos autorizados. No fusionar main hasta completar la revisión. No publicar datos del dispositivo, binarios no autorizados ni instrucciones de explotación. No afirmar que los agentes han revisado el código hasta que entreguen sus resultados.
