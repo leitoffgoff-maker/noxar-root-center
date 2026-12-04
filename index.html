@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Edgar Fernández">
+  <meta name="description" content="Identifica tu Android, consulta herramientas y guarda un pasaporte con fuentes y requisitos.">
+  <meta name="theme-color" content="#030806">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-klKycSa9d3skppitiSyQTMX2FiqhdkTP8DoMsQhyF9w='; style-src 'sha256-mw2LXeuDmA4Nx9iYkLdbA/vO7TpD2SZpNfV1Dt7J0TU='; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>NOXAR ROOT CENTER | PROJECT GENESIS</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNNTAgNSA4OSAyNy41djQ1TDUwIDk1IDExIDcyLjV2LTQ1WiIgZmlsbD0iIzA3MTUwZiIgc3Ryb2tlPSIjMzVlNmExIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjkgNzBWMzBoN2wyOCAzMVYzMGg4djQwaC03TDM3IDM5djMxWiIgZmlsbD0iI2VhZmZmNCIvPjxwYXRoIGQ9Im0xMyAyOCAxNCA4TTczIDY0bDE0IDgiIHN0cm9rZT0iIzM1ZTZhMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9zdmc+Cg==" type="image/svg+xml">
+  <style>:root {
+  color-scheme: dark;
+  --text: #edf4ef;
+  --muted: #b1c1b8;
+  --line: #2b3931;
+  --green: #72f3ad;
+  --panel: #0b110e;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  font: 100%/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+  background: #030504;
+  color: var(--text);
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+a { color: inherit; text-underline-offset: .22em }
+button, input, select, textarea { font: inherit }
+button, summary { cursor: pointer }
+:focus-visible { outline: 3px solid #b2ffd0; outline-offset: 4px }
+.wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto }
+header, footer { background: #050806 }
+header { border-bottom: 1px solid var(--line) }
+.header, .footer, nav, .brand, .actions, .examples, .cover-head, .cover-action, .section-head { display: flex; align-items: center }
+.header, .footer, .cover-head, .cover-action, .section-head { justify-content: space-between }
+.header { min-height: 76px; gap: 24px }
+.brand { gap: 11px; font-weight: 850; font-size: 1.25rem; letter-spacing: .13em; line-height: 1 }
+.brand-sub { display: block; font: 650 .64rem/1.6 var(--mono); color: var(--green); letter-spacing: .15em }
+.brand, nav a, .footer a, .primary, .secondary { text-decoration: none }
+nav { gap: clamp(14px, 3vw, 40px); flex-wrap: wrap }
+nav a { padding-block: 10px; color: var(--muted); font-size: .94rem }
+nav a:hover, .footer a:hover { color: var(--green) }
+.hero { padding: clamp(38px, 5.4vw, 80px) 0; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(24px, 5vw, 84px); align-items: center }
+.eyebrow, .tag { font: 600 .75rem/1.5 var(--mono); letter-spacing: .11em; color: var(--green) }
+.eyebrow { margin: 0 0 10px }
+h1, h2, h3, h4, p { overflow-wrap: anywhere }
+h1 { font-size: clamp(3rem, 5.8vw, 5.4rem); line-height: .97; letter-spacing: -.065em; margin: 22px 0 }
+h1 em { font-style: normal; color: var(--green) }
+h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.07; letter-spacing: -.055em; margin: 0 }
+h3 { margin: 4px 0 10px; font-size: 1.55rem; line-height: 1.2; letter-spacing: -.035em }
+h4 { margin: 20px 0 4px; font-size: 1rem }
+h4 + p, h4 + ul { margin-top: 4px }
+.lead { font-size: 1.13rem; max-width: 34rem; color: var(--muted) }
+.actions, .examples { gap: 10px; flex-wrap: wrap }
+.actions { margin-top: 24px }
+.primary, .secondary, .text-button, .cover-action { border-radius: 7px; min-height: 46px; padding: 10px 16px; font-weight: 680 }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; text-align: center; border: 1px solid transparent }
+.primary { background: var(--green); color: #06160c }
+.primary:hover { background: #b5ffd1 }
+.secondary { color: var(--text); border-color: #425447; background: #111b15 }
+.secondary:hover, .cover-action:hover { border-color: var(--green); background: #1a2d21 }
+.fine { color: var(--muted); font-size: .84rem; line-height: 1.55 }
+.byline { margin: 18px 0 0 }
+.passport-cover { border: 1px solid #3f6b50; border-radius: 16px; padding: clamp(20px, 2.5vw, 34px); overflow: hidden; background: radial-gradient(ellipse at top right, #16462d, transparent 63%), #0a1710; box-shadow: 0 18px 60px #05110a }
+.cover-head { border-bottom: 1px solid #36533e; padding-bottom: 16px }
+.cover-head .eyebrow { margin: 0 }
+.cover-body { display: grid; grid-template-columns: 1fr .8fr; align-items: center; min-height: 180px; gap: 12px; padding: 12px 0 }
+.cover-id h2 { font: 550 clamp(1.5rem, 2.8vw, 2.5rem)/1.2 var(--mono); letter-spacing: -.06em }
+.cover-id p { margin: 5px 0 }
+.device-art { display: grid; place-items: center; min-height: 156px; background-image: radial-gradient(#426d51 1px, transparent 1px); background-size: 12px 12px }
+.device-edge { transform: rotate(12deg); width: 68px; height: 132px; padding: 3px; border: 1px solid #9bdcb4; border-radius: 13px; background: #284837; box-shadow: 4px 4px 0 #061c10 }
+.device-screen { display: grid; place-items: center; position: relative; width: 100%; height: 100%; border-radius: 10px; background: linear-gradient(150deg,#142a20,#060d09 58%,#205631) }
+.device-screen i { position: absolute; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: #688878 }
+.cover-data { margin: 0; border-top: 1px solid #36533e }
+.cover-data div, .profile-rows div { display: grid; grid-template-columns: 95px 1fr; gap: 10px; border-bottom: 1px solid #2e4637; padding: 10px 0; font-size: .94rem }
+dt { color: var(--muted) }
+dd { margin: 0; overflow-wrap: anywhere }
+.cover-action { width: 100%; background: transparent; border: 1px solid #45634d; color: var(--green); margin-top: 18px }
+.metrics { display: grid; grid-template-columns: repeat(3,1fr); padding: 16px 0; border-block: 1px solid var(--line) }
+.metrics div { display: flex; align-items: center; gap: 14px; padding: 0 20px; border-left: 1px solid var(--line) }
+.metrics div:first-child { padding-left: 0; border: 0 }
+.metrics strong { font: 500 2rem var(--mono); color: var(--green) }
+.metrics span { font-size: .9rem; color: var(--muted) }
+.section { padding: clamp(36px, 5vw, 72px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 18px }
+.section-head { align-items: end; margin-bottom: 24px; gap: 24px }
+.section-head > p { margin: 0; max-width: 360px; color: var(--muted) }
+.scan-grid, .cards, .fields, .filter { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0,1fr)) }
+.scan-grid { align-items: start }
+form, .result, .resource, .detail { padding: clamp(18px, 2.3vw, 30px); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); min-width: 0 }
+.result { border-top: 3px solid #4b9265; scroll-margin-top: 16px }
+.result > :last-child, .import-box p:last-child { margin-bottom: 0 }
+.result p:not(.eyebrow), .result li, .resource p, .about p { color: var(--muted) }
+.result a, .resource a { color: var(--green) }
+.result ul { padding-left: 22px }
+.result > .primary { margin-top: 18px }
+label { display: block; margin: 10px 0 5px; font-weight: 650; font-size: .94rem }
+form > label:first-child { margin-top: 0 }
+input, select, textarea { min-height: 46px; width: 100%; min-width: 0; border: 1px solid #485b4e; border-radius: 6px; background: #050906; color: var(--text); padding: 10px }
+textarea { resize: vertical; font-family: var(--mono) }
+input::placeholder, textarea::placeholder { color: #9ca9a0 }
+form > .primary { width: 100%; margin: 20px 0 10px }
+.form-foot { text-align: center }
+.text-button { background: none; border: none; color: var(--muted); text-decoration: underline }
+details { margin-top: 14px }
+summary { font-weight: 650; padding: 10px 0; color: var(--green) }
+.import-box, .identity { border-block: 1px solid var(--line) }
+.import-box .secondary { margin: 8px 0 }
+.import-box p { margin: 0 0 8px }
+.examples button { flex: 1; font-size: .88rem }
+.profile-rows div { grid-template-columns: 1fr 1.1fr }
+.filter { grid-template-columns: 1fr 185px }
+.resource { display: flex; flex-direction: column; align-items: flex-start; gap: 6px }
+.resource p { margin: 6px 0 18px }
+.resource .secondary, .resource a { margin-top: auto }
+.tag { color: #a5e8b9; border-bottom: 1px solid #43624b; letter-spacing: .03em }
+.detail { margin-top: 16px }
+.detail dt { margin-top: 10px; font-weight: 600 }
+.detail .secondary, .detail .primary { margin-top: 6px }
+.about p { max-width: 44rem }
+.footer { padding: 24px 0; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--muted) }
+.footer .brand { font-size: .85rem }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip:focus { position: absolute; z-index: 1; left: 8px; top: 4px; background: #fff; color: #000; padding: 8px }
+[hidden] { display: none !important }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px) }
+  .header { flex-wrap: wrap; gap: 6px; padding: 12px 0 }
+  nav { gap: 16px }
+  .hero, .scan-grid, .cards { grid-template-columns: 1fr }
+  .hero { gap: 28px }
+  .section-head { display: block }
+  .section-head > p { margin-top: 10px }
+  .cover-body { min-height: 128px }
+  .device-art { min-height: 116px }
+  .device-edge { width: 51px; height: 98px }
+  .device-screen img { width: 32px }
+  .metrics div { flex-direction: column; gap: 2px; align-items: flex-start; padding: 0 10px }
+  .metrics span { font-size: .8rem }
+}
+@media (max-width: 500px) {
+  .header nav { width: 100%; justify-content: space-between; gap: 4px }
+  nav a { font-size: .86rem }
+  .fields, .filter { grid-template-columns: minmax(0,1fr); gap: 6px }
+  .cover-data div { grid-template-columns: 74px 1fr }
+}
+
+
+#onlyFavorites{width:auto;accent-color:#34d399}.resource button+button{margin-top:.5rem}.import-box .fields{margin-top:1rem}.resource a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6ee7b7;outline-offset:3px}
+</style>
+  <script type="module">const resources = [
+    { id: 'scrcpy', name: 'scrcpy', author: 'Romain Vimont / Genymobile', category: 'Sin root', version: '5.0.1 (README consultado)', license: 'Apache-2.0', root: false, summary: 'Visualiza y controla la pantalla de Android desde un ordenador.', evidence: 'El proyecto documenta Android 5.0 (API 21) o superior y funcionamiento sin root.', requirements: 'Android 5.0 o superior, ordenador compatible y depuración USB autorizada para duplicar la pantalla.', limits: 'No hay evidencia por código de modelo o firmware en esta ficha. Algunos fabricantes restringen el control de entrada.', url: 'https://github.com/Genymobile/scrcpy', releases: 'https://github.com/Genymobile/scrcpy/releases', reviewed: '2026-12-04' },
+    { id: 'neo-backup', name: 'Neo Backup', author: 'Neo Applications y colaboradores', category: 'Con root', version: '8.3.12 (versión documentada, no necesariamente última)', license: 'AGPL-3.0', root: true, summary: 'Crea copias de seguridad de aplicaciones y sus datos en Android con root.', evidence: 'El README del proyecto declara que requiere root y permite copia y restauración de aplicaciones.', requirements: 'Root funcional y espacio suficiente. Revisar requisitos de la versión seleccionada.', limits: 'No se ha validado compatibilidad con modelo, firmware ni gestor concretos. No sustituye una copia completa del dispositivo.', url: 'https://github.com/NeoApplications/Neo-Backup', releases: 'https://github.com/NeoApplications/Neo-Backup/releases', reviewed: '2026-12-04' },
+    { "id": "termux", "name": "Termux", "author": "Termux contributors", "category": "Desarrollo", "version": "Consultar lanzamientos originales", "license": "GPL-3.0-only (repositorio)", "root": false, "summary": "Terminal y entorno de paquetes Linux para Android.", "evidence": "El proyecto declara soporte completo de aplicación y paquetes desde Android 7.", "requirements": "Android 7 o superior; utilizar una fuente oficial y no mezclar firmas entre orígenes.", "limits": "Sin prueba por modelo o firmware. Restricciones de procesos según Android.", "url": "https://github.com/termux/termux-app", "releases": "https://github.com/termux/termux-app/releases", "reviewed": "2026-12-04" },
+    { "id": "uad-ng", "name": "Universal Android Debloater NG", "author": "Universal Debloater Alliance", "category": "Personalización", "version": "Consultar lanzamientos originales", "license": "GPL-3.0", "root": false, "summary": "Interfaz de gestión de paquetes mediante ADB.", "evidence": "El proyecto documenta uso sin root por ADB y advierte del riesgo.", "requirements": "Ordenador, ADB autorizado y respaldo previo.", "limits": "Recurso de consulta, no recomendación automática: cambios de paquetes pueden afectar funciones o datos.", "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation", "releases": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases", "reviewed": "2026-12-04" }
+];
+const guides = [{ title: 'Antes de modificar Android', tag: '01 / INICIO', description: 'Identifica tu modelo, conserva una copia y consulta las opciones oficiales. El desbloqueo puede borrar datos; no continúes si no puedes recuperarlos.', url: 'https://source.android.com/docs/security/features/verifiedboot?hl=en', source: 'Android Open Source Project · Verified Boot' }, { title: 'Depuración USB y diagnóstico', tag: '02 / DIAGNÓSTICO', description: 'ADB permite comunicarse con Android desde un ordenador autorizado. No concede root automáticamente. Revoca la autorización cuando termines.', url: 'https://developer.android.com/tools/adb', source: 'Android Developers · ADB' }];
+function searchResources(query, category = 'Todos') { const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); const q = norm(query.trim()); return resources.filter(r => (category === 'Todos' || r.category === category) && norm([r.name, r.author, r.summary, r.category, r.requirements].join(' ')).includes(q)); }
+
+
+// No records may be published until independently reviewed. Test fixtures are separate.
+const compatibilityRecords = [];
+function matchEvidence(p, records = compatibilityRecords) {
+    const known = (v) => !!v?.trim() && !/^(unknown|desconocido|no lo sé|n\/a|none|-|sin declarar)$/i.test(v.trim());
+    if (!known(p.model) || !known(p.firmware) || !known(p.android) || !known(p.architecture))
+        return [];
+    return records.filter(r => r.model.toLowerCase() === p.model.trim().toLowerCase() && r.firmware === p.firmware.trim() && r.android === p.android.trim() && known(r.architecture) && r.architecture === p.architecture);
+}
+function assess(p) {
+    const version = p.android.trim();
+    const major = /^\d{1,2}(?:\.\d{1,2}){0,2}$/.test(version) ? Number(version.split('.')[0]) : null;
+    const ids = [];
+    if (major !== null && major >= 5 && p.usb === 'yes' && ['mirror', 'start', 'developer'].includes(p.route))
+        ids.push('scrcpy');
+    if (major !== null && major >= 7 && p.route === 'developer')
+        ids.push('termux');
+    const recommendations = resources.filter(r => ids.includes(r.id)).slice(0, 3);
+    const reason = recommendations.length ? 'Coinciden requisitos generales documentados para el objetivo. Esto no confirma compatibilidad con este modelo ni firmware.' : 'Con este objetivo y los datos declarados, el catálogo todavía no respalda una recomendación.';
+    return { recommendations, alternatives: resources.filter(r => !recommendations.includes(r)), reason, modelStatus: 'Información insuficiente: no hay registros específicos de modelo y firmware en el catálogo.' };
+}
+
+
+const fieldNames = { model: 'Modelo', android: 'Android', firmware: 'Compilación', brand: 'Marca', architecture: 'Arquitectura', kernel: 'Kernel', patch: 'Parche de seguridad', pageSize: 'Tamaño de página', bootloader: 'Bootloader declarado', manager: 'Gestor root declarado' };
+const identityFields = Object.keys(fieldNames);
+const propertyKeys = {
+    'modelo': 'model', 'android': 'android', 'compilacion': 'firmware', 'firmware': 'firmware',
+    'marca': 'brand', 'ro.product.brand': 'brand', 'ro.product.device': 'model', 'arquitectura': 'architecture', 'ro.product.cpu.abi': 'architecture', 'kernel': 'kernel', 'parche': 'patch', 'ro.build.version.security_patch': 'patch', 'tamano de pagina': 'pageSize', 'bootloader': 'bootloader', 'gestor root': 'manager', 'ro.product.model': 'model', 'ro.build.version.release': 'android', 'ro.build.display.id': 'firmware'
+};
+const objectives = {
+    start: 'Conocer mi Android', mirror: 'Ver la pantalla en el ordenador', custom: 'Personalizar Android',
+    root: 'Revisar mi configuración con root', recover: 'Recuperar mi dispositivo', developer: 'Desarrollar con Android'
+};
+function readIdentity(text) {
+    const values = {};
+    const conflicts = new Set();
+    for (const line of text.split(/\r?\n/)) {
+        const match = line.trim().match(/^\[([^\]]+)]\s*:\s*\[([^\]]+)]$/)
+            ?? line.trim().match(/^([\w.áéíóúÁÉÍÓÚñÑüÜ ]+)\s*[:=]\s*(.+)$/);
+        if (!match)
+            continue;
+        const key = match[1].trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        if (!Object.hasOwn(propertyKeys, key))
+            continue;
+        const field = propertyKeys[key];
+        const value = match[2].trim();
+        const valid = field === 'patch' ? /^\d{4}-\d{2}-\d{2}$/.test(value) : field === 'pageSize' ? /^(4096|16384|65536)$/.test(value) : field === 'android' ? /^\d{1,2}(?:\.\d{1,2}){0,2}$/.test(value)
+            : /^[\p{L}\p{N}][\p{L}\p{N} ._()+/-]*$/u.test(value) && value.length <= (field === 'model' ? 64 : 80);
+        if (!valid || conflicts.has(field))
+            continue;
+        if (values[field] && values[field] !== value) {
+            conflicts.add(field);
+            delete values[field];
+        }
+        else {
+            values[field] = value;
+        }
+    }
+    return { values, conflicts: [...conflicts] };
+}
+const yesNo = (value) => value === 'yes' ? 'Sí' : value === 'no' ? 'No' : 'Sin declarar';
+function profileRows(p) {
+    return [
+        ...identityFields.map(field => [fieldNames[field], p[field] ? p[field] + ' (declarado)' : 'Desconocido']),
+        ['Objetivo', objectives[p.route] || 'Sin declarar'],
+        ['Root', yesNo(p.root)], ['Ordenador y depuración USB autorizada', yesNo(p.usb)]
+    ];
+}
+function nextSteps(p) {
+    if (p.route === 'recover')
+        return ['Anota qué aparece al encender el equipo.', 'Con el modelo y la compilación, consulta el soporte del fabricante antes de restablecer el equipo.'];
+    if (p.route === 'root')
+        return ['Define qué quieres respaldar y dónde guardarás la copia.', 'Consulta los requisitos de la versión del gestor que piensas utilizar.'];
+    if (p.route === 'custom')
+        return ['Define qué ajuste quieres cambiar.', 'Revisa primero las opciones de personalización que ofrece el fabricante para tu modelo.'];
+    const steps = [];
+    if (!p.model || !p.firmware)
+        steps.push('Consulta el modelo y el número de compilación en la información del teléfono.');
+    if (!p.android)
+        steps.push('Comprueba la versión de Android en los ajustes del teléfono.');
+    if (p.route === 'mirror' && p.usb !== 'yes')
+        steps.push('Confirma si dispones de un ordenador y si ese equipo ya está autorizado para la depuración USB.');
+    if (!steps.length)
+        steps.push('Contrasta los requisitos de la herramienta con la documentación del fabricante para tu compilación.');
+    return steps;
+}
+function passportText(p, example) {
+    const evaluation = assess(p);
+    return [
+        'NOXAR ROOT CENTER · Pasaporte Android', 'GENESIS 0.3.0 · Edgar Fernández',
+        example ? 'Origen: perfil de ejemplo o derivado de un ejemplo.' : 'Origen: datos aportados por la persona usuaria.',
+        '', ...profileRows(p).map(([label, value]) => label + ': ' + value),
+        '', 'Evaluación', evaluation.reason, evaluation.modelStatus,
+        ...evaluation.recommendations.map(item => item.name + ' — ' + item.requirements + '\nFuente: ' + item.url),
+        '', 'Siguiente paso', ...nextSteps(p).map(step => '• ' + step)
+    ].join('\n') + '\n';
+}
+
+
+
+
+const get = (id) => document.getElementById(id);
+function element(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== undefined)
+        node.textContent = text;
+    if (cls)
+        node.className = cls;
+    return node;
+}
+function link(title, href, cls) {
+    const anchor = element('a', title, cls);
+    anchor.href = href;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+}
+function button(title, cls, action) {
+    const node = element('button', title, cls);
+    node.type = 'button';
+    node.addEventListener('click', action);
+    return node;
+}
+function descriptionList(rows, cls) {
+    const list = element('dl', undefined, cls);
+    for (const [label, value] of rows) {
+        const row = element('div');
+        row.append(element('dt', label), element('dd', value));
+        list.append(row);
+    }
+    return list;
+}
+get('resourceCount').textContent = String(resources.length);
+get('guideCount').textContent = String(guides.length);
+function showResource(r, opener) {
+    const panel = get('detail');
+    panel.hidden = false;
+    const entries = Object.entries({
+        'Autor': r.author, 'Versión de referencia': r.version, 'Licencia': r.license,
+        'Requisitos': r.requirements, 'Evidencia documentada': r.evidence, 'Compatibilidad específica': r.limits,
+        'Fecha de revisión': r.reviewed, 'Tamaño y SHA-256': 'Pendientes de verificación. No se aloja el binario.'
+    });
+    panel.replaceChildren(element('h3', r.name), descriptionList(entries), link('Documentación oficial', r.url, 'primary'), document.createTextNode(' '), link('Versiones del proyecto', r.releases, 'secondary'), document.createTextNode(' '), button('Cerrar ficha', 'secondary', () => { panel.hidden = true; opener.focus(); }));
+    panel.focus();
+}
+let favorites = new Set();
+try {
+    const stored = JSON.parse(localStorage.getItem('noxar-favorites') || '[]');
+    if (Array.isArray(stored))
+        favorites = new Set(stored.filter((x) => typeof x === 'string' && resources.some(r => r.id === x)));
+}
+catch { }
+function renderCatalog() {
+    const rows = searchResources(get('query').value, get('category').value).filter(r => !get('onlyFavorites').checked || favorites.has(r.id));
+    const cards = get('cards');
+    cards.replaceChildren();
+    get('count').textContent = rows.length === 1 ? '1 recurso encontrado' : rows.length + ' recursos encontrados';
+    get('detail').hidden = true;
+    for (const r of rows) {
+        const card = element('article', undefined, 'resource');
+        const open = button('Consultar ficha', 'secondary', () => showResource(r, open));
+        const fav = button(favorites.has(r.id) ? 'Quitar favorito' : 'Guardar favorito', 'secondary', () => { if (favorites.has(r.id))
+            favorites.delete(r.id);
+        else
+            favorites.add(r.id); try {
+            localStorage.setItem('noxar-favorites', JSON.stringify([...favorites]));
+        }
+        catch {
+            get('favoriteStatus').textContent = 'Favoritos disponibles solo durante esta sesión.';
+        } renderCatalog(); });
+        card.append(element('span', r.category, 'tag'), element('h3', r.name), element('span', r.author, 'fine'), element('p', r.summary), open, fav);
+        cards.append(card);
+    }
+    if (!rows.length)
+        cards.append(element('p', 'No se encontraron recursos. Prueba otra búsqueda.', 'fine'));
+}
+get('onlyFavorites').addEventListener('change', renderCatalog);
+get('query').addEventListener('input', renderCatalog);
+get('category').addEventListener('change', renderCatalog);
+renderCatalog();
+for (const g of guides) {
+    const card = element('article', undefined, 'resource');
+    card.append(element('h3', g.title), element('p', g.description), link(g.source, g.url));
+    get('guides').append(card);
+}
+const form = get('scan');
+const result = get('result');
+const initialResult = [...result.children].map(node => node.cloneNode(true));
+const value = (id) => get(id).value.trim();
+const input = (id) => get(id);
+const profileKeys = [...identityFields, 'root', 'route', 'usb'];
+function currentProfile() {
+    return { ...Object.fromEntries(profileKeys.map(k => [k, value(k)])) };
+}
+function setProfile(p) {
+    for (const field of profileKeys)
+        input(field).value = p[field] ?? '';
+}
+let previousProfile;
+let fromExample = false;
+let hasResult = false;
+function invalidate() {
+    if (!hasResult)
+        return;
+    const heading = element('h3', 'El perfil ha cambiado.');
+    heading.id = 'result-title';
+    result.replaceChildren(heading, element('p', 'Vuelve a evaluar los requisitos para actualizar el pasaporte.'));
+    hasResult = false;
+}
+function downloadPassport(p, example) {
+    const blob = new Blob([passportText(p, example)], { type: 'text/plain;charset=utf-8' });
+    const anchor = element('a');
+    anchor.href = URL.createObjectURL(blob);
+    anchor.download = 'NOXAR-pasaporte-android.txt';
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
+}
+function evaluateProfile() {
+    const p = currentProfile();
+    const evaluation = assess(p);
+    const heading = element('h3', evaluation.recommendations.length ? 'Requisitos generales coincidentes' : 'Información insuficiente');
+    heading.id = 'result-title';
+    result.replaceChildren(element('p', fromExample ? 'PASAPORTE / EJEMPLO' : 'PASAPORTE / DATOS DECLARADOS', 'eyebrow'), heading, element('p', evaluation.reason));
+    for (const r of evaluation.recommendations) {
+        result.append(element('h4', r.name), element('p', r.requirements), element('p', r.limits, 'fine'), link('Consultar requisitos de ' + r.name, r.url));
+    }
+    const identity = element('details', undefined, 'identity');
+    identity.append(element('summary', 'Datos del perfil'), descriptionList(profileRows(p), 'profile-rows'));
+    result.append(identity, element('h4', 'Qué falta comprobar'), element('p', evaluation.modelStatus), element('h4', 'Siguiente paso'));
+    const steps = element('ul');
+    for (const step of nextSteps(p))
+        steps.append(element('li', step));
+    result.append(steps);
+    if (evaluation.alternatives.length) {
+        const other = element('details', undefined, 'identity');
+        other.append(element('summary', 'Otros recursos del catálogo'), element('p', 'Su compatibilidad con este perfil queda pendiente.'));
+        for (const item of evaluation.alternatives)
+            other.append(link(item.name, item.url), element('br'));
+        result.append(other);
+    }
+    const example = fromExample;
+    result.append(button('Descargar pasaporte (.txt)', 'primary', () => downloadPassport(p, example)));
+    hasResult = true;
+    result.focus();
+}
+form.addEventListener('submit', event => { event.preventDefault(); evaluateProfile(); });
+form.addEventListener('input', event => { if (event.target.id !== 'technical')
+    invalidate(); });
+form.addEventListener('change', event => { if (event.target.id !== 'technical')
+    invalidate(); });
+form.addEventListener('reset', () => {
+    fromExample = false;
+    previousProfile = undefined;
+    get('restore').hidden = true;
+    hasResult = false;
+    get('importStatus').textContent = '';
+    result.replaceChildren(...initialResult.map(node => node.cloneNode(true)));
+});
+const friendlyFields = Object.fromEntries(identityFields.map(k => [k, get('label-' + k)?.textContent || k]));
+get('applyText').addEventListener('click', () => {
+    const area = get('technical');
+    const { values, conflicts } = readIdentity(area.value);
+    const kept = [];
+    const filled = [];
+    for (const field of identityFields) {
+        const parsed = values[field];
+        if (!parsed)
+            continue;
+        if (value(field) && value(field) !== parsed)
+            kept.push(friendlyFields[field]);
+        else if (!value(field)) {
+            input(field).value = parsed;
+            filled.push(friendlyFields[field]);
+        }
+    }
+    area.value = '';
+    if (filled.length)
+        invalidate();
+    const messages = [filled.length ? 'Completado: ' + filled.join(', ') + '.' : 'No se añadieron campos.'];
+    if (conflicts.length)
+        messages.push('Valores contradictorios en el texto: ' + conflicts.map(k => friendlyFields[k]).join(', ') + '. Revisa el dato en Ajustes.');
+    if (kept.length)
+        messages.push('Se conservaron tus valores de ' + kept.join(', ') + '.');
+    get('importStatus').textContent = messages.join(' ') + ' Texto pegado descartado.';
+});
+function sample(general) {
+    if (!fromExample)
+        previousProfile = currentProfile();
+    get('restore').hidden = false;
+    const values = { model: general ? 'DEMO-001' : 'DEMO-DESCONOCIDO', android: general ? '14' : '', firmware: '',
+        root: 'unknown', route: general ? 'mirror' : 'recover', usb: general ? 'yes' : 'unknown' };
+    setProfile(values);
+    fromExample = true;
+    evaluateProfile();
+}
+get('restore').addEventListener('click', () => {
+    if (!previousProfile)
+        return;
+    setProfile(previousProfile);
+    previousProfile = undefined;
+    fromExample = false;
+    get('restore').hidden = true;
+    result.replaceChildren(...initialResult.map(node => node.cloneNode(true)));
+    hasResult = false;
+    get('route').focus();
+});
+get('coverExample').addEventListener('click', () => sample(true));
+get('exampleGood').addEventListener('click', () => sample(true));
+get('exampleBad').addEventListener('click', () => sample(false));
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><div class="wrap header">
+  <a class="brand" href="#inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNNTAgNSA4OSAyNy41djQ1TDUwIDk1IDExIDcyLjV2LTQ1WiIgZmlsbD0iIzA3MTUwZiIgc3Ryb2tlPSIjMzVlNmExIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjkgNzBWMzBoN2wyOCAzMVYzMGg4djQwaC03TDM3IDM5djMxWiIgZmlsbD0iI2VhZmZmNCIvPjxwYXRoIGQ9Im0xMyAyOCAxNCA4TTczIDY0bDE0IDgiIHN0cm9rZT0iIzM1ZTZhMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9zdmc+Cg==" alt="" width="38" height="38"><span>NOXAR<span class="brand-sub">ROOT CENTER</span></span></a>
+  <nav aria-label="Navegación principal"><a href="#analizar">Mi Android</a><a href="#catalogo">Catálogo</a><a href="#academia">Academia</a><a href="#sobre">Sobre GENESIS</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap section" aria-label="Aviso de versión beta"><p><strong>GENESIS 0.3.0 · BETA PÚBLICA.</strong> Compatibilidad específica por modelo y firmware aún no validada. No instales herramientas sin revisar los requisitos y las fuentes originales. Las pruebas en dispositivos reales siguen pendientes.</p></section>
+<section class="hero wrap" id="inicio">
+  <div class="hero-copy"><p class="eyebrow">NOXAR TECHNOLOGY / PROJECT GENESIS</p>
+    <h1>Desbloquea el<br>potencial de<br><em>tu Android.</em></h1>
+    <p class="lead">Identifica tu equipo, comprueba los requisitos y guarda las fuentes en tu propio pasaporte Android.</p>
+    <div class="actions"><a class="primary" href="#analizar">Crear mi pasaporte</a><a class="secondary" href="#catalogo">Explorar el catálogo</a></div>
+    <p class="fine byline">Creado por Edgar Fernández.</p>
+  </div>
+  <article class="passport-cover" aria-labelledby="cover-title">
+    <div class="cover-head"><span class="eyebrow">PASAPORTE ANDROID</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNNTAgNSA4OSAyNy41djQ1TDUwIDk1IDExIDcyLjV2LTQ1WiIgZmlsbD0iIzA3MTUwZiIgc3Ryb2tlPSIjMzVlNmExIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjkgNzBWMzBoN2wyOCAzMVYzMGg4djQwaC03TDM3IDM5djMxWiIgZmlsbD0iI2VhZmZmNCIvPjxwYXRoIGQ9Im0xMyAyOCAxNCA4TTczIDY0bDE0IDgiIHN0cm9rZT0iIzM1ZTZhMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9zdmc+Cg==" alt="" width="32" height="32"></div>
+    <div class="cover-body"><div class="cover-id"><p class="fine">Perfil de ejemplo</p><h2 id="cover-title">DEMO-001</h2><p>Android 14</p></div>
+      <div class="device-art" aria-hidden="true"><div class="device-edge"><div class="device-screen"><i></i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNNTAgNSA4OSAyNy41djQ1TDUwIDk1IDExIDcyLjV2LTQ1WiIgZmlsbD0iIzA3MTUwZiIgc3Ryb2tlPSIjMzVlNmExIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjkgNzBWMzBoN2wyOCAzMVYzMGg4djQwaC03TDM3IDM5djMxWiIgZmlsbD0iI2VhZmZmNCIvPjxwYXRoIGQ9Im0xMyAyOCAxNCA4TTczIDY0bDE0IDgiIHN0cm9rZT0iIzM1ZTZhMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9zdmc+Cg==" alt="" width="44" height="44"></div></div></div>
+    </div>
+    <dl class="cover-data"><div><dt>Objetivo</dt><dd>Ver la pantalla en el ordenador</dd></div><div><dt>Evidencia</dt><dd>Requisitos generales de scrcpy</dd></div></dl>
+    <button type="button" class="cover-action" id="coverExample">Explorar este ejemplo <span aria-hidden="true">↓</span></button>
+  </article>
+</section>
+<section class="wrap metrics" aria-label="Contenido disponible">
+  <div><strong id="resourceCount">—</strong><span>Fichas con fuente</span></div><div><strong id="guideCount">—</strong><span>Guías de inicio</span></div><div><strong>0</strong><span>Binarios alojados</span></div>
+</section>
+<section class="wrap section" id="analizar">
+  <div class="section-head"><div><p class="eyebrow">MI ANDROID</p><h2>Crea tu pasaporte.</h2></div><p>Los datos se procesan en esta página. Puedes empezar aunque desconozcas el modelo exacto.</p></div>
+  <div class="scan-grid">
+    <form id="scan" autocomplete="off">
+      <label for="route">¿Qué quieres hacer?</label>
+      <select id="route"><option value="start">Conocer mi Android</option><option value="mirror">Ver la pantalla en el ordenador</option><option value="custom">Personalizar Android</option><option value="root">Revisar mi configuración con root</option><option value="recover">Recuperar mi dispositivo</option><option value="developer">Desarrollar con Android</option></select>
+      <details class="import-box"><summary>Completar desde texto técnico</summary>
+        <label for="technical">Datos técnicos del dispositivo</label><p class="fine" id="paste-help">Pega solo las líneas necesarias. Se admiten etiquetas como «Modelo: DEMO-001» y propiedades de Android. Omite números de serie, IMEI y cuentas.</p>
+        <textarea id="technical" rows="3" maxlength="16384" aria-describedby="paste-help" placeholder="Modelo: DEMO-001&#10;Android: 14&#10;Compilación: DEMO-A"></textarea>
+        <button type="button" class="secondary" id="applyText">Extraer campos</button>
+        <p id="importStatus" class="fine" role="status"></p>
+      </details>
+      <div class="fields">
+        <div><label for="model">Código de modelo</label><input id="model" maxlength="64" placeholder="Ej. DEMO-001"></div>
+        <div><label for="android">Versión de Android</label><input id="android" maxlength="8" inputmode="decimal" pattern="[0-9]{1,2}([.][0-9]{1,2}){0,2}" title="Usa un número de versión, por ejemplo 14 o 8.1." placeholder="Ej. 14"></div>
+        <div><label for="firmware">Compilación o firmware</label><input id="firmware" maxlength="80" placeholder="Como aparece en Ajustes"></div>
+        <div><label for="root">¿Tienes root?</label><select id="root"><option value="unknown">No lo sé</option><option value="yes">Sí</option><option value="no">No</option></select></div>
+      </div>
+<details class="import-box"><summary>Identidad técnica avanzada (opcional)</summary><div class="fields"><div><label id="label-brand" for="brand">Marca</label><input id="brand" maxlength="80"></div><div><label id="label-architecture" for="architecture">Arquitectura (ABI)</label><input id="architecture" maxlength="80"></div><div><label id="label-kernel" for="kernel">Kernel</label><input id="kernel" maxlength="80"></div><div><label id="label-patch" for="patch">Parche de seguridad</label><input id="patch" maxlength="80"></div><div><label id="label-pageSize" for="pageSize">Tamaño de página (bytes)</label><input id="pageSize" maxlength="80"></div><div><label id="label-bootloader" for="bootloader">Estado declarado del bootloader</label><input id="bootloader" maxlength="80"></div><div><label id="label-manager" for="manager">Gestor root declarado</label><input id="manager" maxlength="80"></div></div><p class="fine">Todos los campos son declarados; no se accede al dispositivo. No incluyas identificadores personales.</p></details>
+      <label for="usb">¿Tienes ordenador y depuración USB autorizada?</label>
+      <select id="usb"><option value="unknown">No lo sé</option><option value="yes">Sí</option><option value="no">No</option></select>
+      <button class="primary" type="submit">Evaluar requisitos</button>
+      <div class="examples"><button type="button" id="exampleGood" class="secondary">Caso con evidencia general</button><button type="button" id="exampleBad" class="secondary">Caso sin evidencia</button></div>
+      <div class="form-foot"><button type="button" id="restore" class="text-button" hidden>Volver a mi perfil</button><button type="reset" class="text-button">Limpiar perfil</button></div>
+    </form>
+    <div class="result" id="result" tabindex="-1" aria-labelledby="result-title"><p class="eyebrow">TU RESULTADO</p><h3 id="result-title">Aún no has evaluado un perfil.</h3><p>Elige un objetivo y evalúa los requisitos. Aquí verás las fuentes, lo que queda por comprobar y tu siguiente paso.</p>
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="catalogo">
+  <div class="section-head"><div><p class="eyebrow">BIBLIOTECA</p><h2>Explora el catálogo.</h2></div><p>Consulta la autoría, los requisitos y la documentación original de cada herramienta.</p></div>
+  <div class="filter"><label for="query" class="sr">Buscar recursos</label><input id="query" type="search" placeholder="Buscar por herramienta, autor o requisito"><label for="category" class="sr">Categoría</label><select id="category"><option>Todos</option><option>Sin root</option><option>Con root</option><option>Desarrollo</option><option>Personalización</option></select></div><label><input type="checkbox" id="onlyFavorites"> Solo favoritos locales</label><p class="fine" id="favoriteStatus" role="status">Solo se guardan identificadores de recursos, nunca el perfil Android.</p>
+  <p class="fine" id="count" aria-live="polite"></p><div class="cards" id="cards"></div><div id="detail" class="detail" hidden tabindex="-1"></div>
+</section>
+<section class="wrap section" id="academia"><div class="section-head"><div><p class="eyebrow">ACADEMIA</p><h2>Aprende antes de actuar.</h2></div><p>Lecturas de Android para entender el dispositivo y empezar un diagnóstico.</p></div><div class="cards" id="guides"></div></section>
+<section class="wrap section about" id="sobre"><p class="eyebrow">SOBRE GENESIS</p><h2>¿Qué le sirve a mi Android?</h2><p><strong>Creado por Edgar Fernández.</strong> GENESIS nació de esa pregunta. Lo construí para que puedas encontrar una respuesta en español, ver en qué se basa y decidir con calma qué hacer con tu propio teléfono.</p><p class="fine">NOXAR AI SYSTEM · NOXAR TECHNOLOGY · Versión privada 0.3.0 · INTELLIGENCE</p></section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNNTAgNSA4OSAyNy41djQ1TDUwIDk1IDExIDcyLjV2LTQ1WiIgZmlsbD0iIzA3MTUwZiIgc3Ryb2tlPSIjMzVlNmExIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjkgNzBWMzBoN2wyOCAzMVYzMGg4djQwaC03TDM3IDM5djMxWiIgZmlsbD0iI2VhZmZmNCIvPjxwYXRoIGQ9Im0xMyAyOCAxNCA4TTczIDY0bDE0IDgiIHN0cm9rZT0iIzM1ZTZhMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9zdmc+Cg==" alt="" width="30" height="30"> NOXAR TECHNOLOGY</a><span>Creado por Edgar Fernández · 2026</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body></html>
