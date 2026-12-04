@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {recommend,catalog,norm} from './engine.mjs';
+test('missing model',()=>assert.equal(recommend({brand:'Samsung'}).status,'incomplete'));
+test('unknown model not promoted',()=>assert.equal(recommend({brand:'REDMAGIC / ZTE',model:'NX809J'}).matches.length,0));
+test('virtual AOSP only',()=>assert.equal(recommend({brand:'Android Emulator',model:'AOSP'}).matches[0].id,'aosp-avd'));
+test('other emulator image not promoted',()=>assert.equal(recommend({brand:'Android Emulator',model:'Google Play'}).matches.length,0));
+test('manager never physical root',()=>{const p={brand:'X',model:'Y',android:'16',firmware:'A',patch:'2026-01-01',architecture:'arm64-v8a'};assert.equal(recommend(p,[{...p,reviewed:true,source:'test',authorized:true,temporary:true,toolId:'kernelsu'}]).matches.length,0)});
+test('unreviewed record cannot be promoted',()=>assert.equal(recommend({brand:'X',model:'Y'},[{brand:'X',model:'Y',reviewed:false,toolId:'aosp-avd'}]).matches.length,0));
+test('exact evidence asks only missing details',()=>{const p={brand:'X',model:'Y',android:'16',firmware:'A',patch:'2026-01-01',architecture:'arm64-v8a'};const r=recommend({brand:'X',model:'Y'},[{...p,reviewed:true,source:'test',authorized:true,temporary:true,toolId:'mock'}]);assert.equal(r.status,'needs-details');assert.equal(r.missing.length,4)});
+test('exact authorized reviewed record matches and wrong patch fails',()=>{const p={brand:'X',model:'Y',android:'16',firmware:'A',patch:'2026-01-01',architecture:'arm64-v8a'};const rec={...p,reviewed:true,source:'test',authorized:true,temporary:true,toolId:'mock'};const items=[{id:'mock',type:'root-temporal',environment:'physical'}];assert.equal(recommend(p,[rec],items).matches.length,1);assert.equal(recommend({...p,patch:'2026-02-01'},[rec],items).matches.length,0)});
+test('normalization',()=>assert.equal(norm('  SÁMSUNG  '),'samsung'));
+test('no more than three',()=>{const p={brand:'X',model:'Y',android:'16',firmware:'A',patch:'2026-01-01',architecture:'arm64-v8a'};const items=Array.from({length:5},(_,i)=>({id:String(i),type:'root-temporal',environment:'physical'}));const records=items.map(x=>({...p,reviewed:true,source:'test',authorized:true,temporary:true,toolId:x.id}));assert.equal(recommend(p,records,items).matches.length,3)});
